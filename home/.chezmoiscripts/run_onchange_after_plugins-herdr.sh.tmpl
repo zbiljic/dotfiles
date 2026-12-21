@@ -6,6 +6,9 @@ set -euo pipefail
 INSTALL_DIR="${HERDR_INSTALL_DIR:-${HOME}/.local/bin}"
 HERDR_BIN="${INSTALL_DIR}/herdr"
 
+# On first apply, Termscope needs tv before the shell has activated mise.
+export PATH="${MISE_DATA_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/mise}/shims:$PATH"
+
 if [[ ! -x "${HERDR_BIN}" ]]; then
     echo "herdr not found at ${HERDR_BIN}" >&2
     exit 1
