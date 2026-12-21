@@ -11,6 +11,9 @@ television = "0.15.9"
 "github:joho/godotenv" = "1.5.1"
 
 "github:bokwoon95/wgo" = { version = "latest", auto_update = true }
+{{ if eq .chezmoi.os "darwin" "linux" -}}
+"github:followcat/hc-tui" = { version = "latest", auto_update = true }
+{{ end -}}
 "github:junegunn/fzf" = { version = "latest", auto_update = true }
 "github:kavehtehrani/cloudflare-speed-cli" = { version = "latest", auto_update = true }
 "github:pgsty/mc" = { version = "latest", auto_update = true, rename_exe = "mc" }
